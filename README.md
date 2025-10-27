@@ -33,3 +33,15 @@ Devcontainer を利用しない場合も、リポジトリ直下の `.node-versi
 2. `corepack enable` を実行し Corepack を有効化したうえで、`corepack prepare pnpm@10.19.0 --activate` で pnpm を取得
 3. `node -v` で `v24.10.0`、`pnpm -v` で `10.19.0` が表示されることを確認
 4. 必要に応じて `pnpm install` を実行し依存関係を取得
+
+## Biome (フォーマット / Lint)
+
+- 依存追加: `pnpm install` 実行時に `@biomejs/cli` が devDependencies として取得されます
+- 実行コマンド:
+  - `pnpm run lint` … `pnpm biome lint`
+  - `pnpm run lint:fix` … `pnpm biome lint --apply`
+  - `pnpm run format` … `pnpm biome format --write`
+  - `pnpm run format:check` … `pnpm biome format --no-write`
+- VSCode: [Biome 拡張](https://marketplace.visualstudio.com/items?itemName=biomejs.biome) を導入すると保存時フォーマットが利用できます
+- 生成物は `.biome.json` の `files.ignore` により除外されます（`node_modules`, `dist`, `.kiro`, `coverage`, `*.log` 等）
+- CI で利用する場合は `pnpm run lint` / `pnpm run format:check` を呼び出してください（別途ワークフローに組み込み）
