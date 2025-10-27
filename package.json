@@ -1,14 +1,20 @@
 {
-  "name": "todoix-monorepo",
-  "private": true,
-  "packageManager": "pnpm@10.19.0",
-  "engines": {
-    "node": "24.10.0"
-  },
-  "scripts": {
-    "build": "pnpm -r build",
-    "test": "pnpm -r test",
-    "lint": "pnpm -r lint",
-    "dev": "pnpm -C packages/cli dev"
-  }
+	"name": "todoix-monorepo",
+	"private": true,
+	"packageManager": "pnpm@10.19.0",
+	"engines": {
+		"node": "24.10.0"
+	},
+	"scripts": {
+		"build": "pnpm -r build",
+		"test": "pnpm -r test",
+		"lint": "pnpm biome lint",
+		"lint:fix": "pnpm biome lint --apply",
+		"format": "pnpm biome format --write",
+		"format:check": "pnpm biome format --no-write",
+		"dev": "pnpm -C packages/cli dev"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.3.1"
+	}
 }

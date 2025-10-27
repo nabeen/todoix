@@ -1,8 +1,13 @@
 node_modules/
 packages/*/node_modules/
+
 dist/
 packages/*/dist/
+
 pnpm-lock.yaml
 pnpm-debug.log
+.pnpm-store
+
 *.log
+
 .DS_Store
