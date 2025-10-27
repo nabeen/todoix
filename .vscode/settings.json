@@ -5,7 +5,9 @@
 	"editor.tabSize": 2,
 	"editor.detectIndentation": false,
 	"[markdown]": {
-		"editor.defaultFormatter": "biomejs.biome"
+		"editor.formatOnSave": true,
+		"editor.formatOnPaste": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
 	"[json]": {
 		"editor.defaultFormatter": "biomejs.biome"
