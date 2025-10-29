@@ -45,3 +45,14 @@ Devcontainer を利用しない場合も、リポジトリ直下の `.node-versi
 - VSCode: [Biome 拡張](https://marketplace.visualstudio.com/items?itemName=biomejs.biome) を導入すると保存時フォーマットが利用できます
 - 生成物は `.biome.json` の `files.ignore` により除外されます（`node_modules`, `dist`, `.kiro`, `coverage`, `*.log` 等）
 - CI で利用する場合は `pnpm run lint` / `pnpm run format:check` を呼び出してください（別途ワークフローに組み込み）
+
+## テスト (Vitest)
+
+- 依存関係はルート `package.json` の `devDependencies` に固定バージョンで定義されています（Vitest `4.0.5` 系列想定）
+- テスト実行:
+  - `pnpm test` … `pnpm exec vitest run` を呼び出し、CI でも同じコマンドを利用します
+  - `pnpm test:watch` … `pnpm exec vitest watch` を呼び出し、開発中の差分検知に使用します
+- Node.js 24.10.0 上で互換性を検証済みです。別バージョンで失敗した場合は `nvm use 24.10.0` 等で標準環境に切り替えてください
+- カバレッジレポートは `coverage/` ディレクトリに出力されます（HTML/Text/LCOV）。CI で成果物を収集する場合はこのディレクトリを参照してください
+- 依存バージョンを変更した際は `pnpm install --lockfile-only` を再実行し、メタテストが検出する差分を確認してください
+- 型整合性チェックは `pnpm typecheck`（=`pnpm exec tsc --noEmit`）で実行します。コンパイルエラーが発生した場合は tsconfig の設定と依存関係を確認してください

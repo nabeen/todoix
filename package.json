@@ -7,14 +7,20 @@
 	},
 	"scripts": {
 		"build": "pnpm -r build",
-		"test": "pnpm -r test",
+		"test": "pnpm exec vitest run",
+		"test:watch": "pnpm exec vitest watch",
 		"lint": "pnpm biome lint",
 		"lint:fix": "pnpm biome lint --apply",
 		"format": "pnpm biome format --write",
 		"format:check": "pnpm biome format --no-write",
-		"dev": "pnpm -C packages/cli dev"
+		"dev": "pnpm -C packages/cli dev",
+		"typecheck": "pnpm exec tsc --noEmit"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.3.1"
+		"@biomejs/biome": "2.3.1",
+		"@types/node": "24.9.2",
+		"@vitest/coverage-v8": "4.0.5",
+		"typescript": "5.9.3",
+		"vitest": "4.0.5"
 	}
 }
