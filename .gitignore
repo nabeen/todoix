@@ -11,3 +11,7 @@ pnpm-debug.log
 *.log
 
 .DS_Store
+
+coverage/
+
+tsconfig.tsbuildinfo

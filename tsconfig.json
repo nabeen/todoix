@@ -3,8 +3,7 @@
 	"files": [],
 	"include": [],
 	"references": [
-		{
-			"path": "./packages/cli/tsconfig.json"
-		}
+		// ここにパッケージの tsconfig を追加してください。
+		// 例: { "path": "./packages/cli/tsconfig.json" }
 	]
 }
